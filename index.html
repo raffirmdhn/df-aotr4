@@ -65,9 +65,7 @@
           >
         </li>
         <li>
-          <a
-            href="#section-3"
-            class="sidebar-link block p-2.5 rounded-lg transition mb-2"
+          <a href="#section-3" class="sidebar-link block p-2.5 rounded-lg transition mb-2"
             >3. Analisis Tasks</a
           >
           <ul class="ml-4 space-y-1.5 border-l-2 border-slate-100 pl-4 text-slate-500">
@@ -153,7 +151,7 @@
               src="images/image3.jpg"
               class="cursor-pointer mx-auto rounded-lg shadow-2xl mb-8 w-32 h-auto object-cover bg-slate-800 hover:opacity-90 transition zoomable ring-4 ring-slate-700 hover:ring-blue-500" />
             <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight tracking-tight">
-              Laporan Analisis:<br /><span class="text-blue-400"
+              Laporan Analisis<br /><span class="text-blue-400"
                 >Advent of The Relics 4 - A Drone in the Snow</span
               >
             </h1>
@@ -196,6 +194,15 @@
                 imagination.
               </p>
             </div>
+            <div class="mt-2">
+              <span>Skenario Sumber:</span>
+              <a
+                href="https://app.hackthebox.com/sherlocks/AoTR%25204%253A%2520A%2520Drone%2520in%2520the%2520Snow?tab=play_sherlock"
+                target="_blank"
+                class="text-blue-500 hover:text-blue-700 font-semibold underline transition">
+                Hack The Box.
+              </a>
+            </div>
           </section>
 
           <section id="section-2" class="scroll-mt-24">
@@ -214,14 +221,24 @@
               <li class="flex items-start bg-slate-50 p-4 rounded-lg border border-slate-100">
                 <span class="text-blue-500 mr-3 mt-1 text-lg">●</span>
                 <span
-                  ><strong class="text-slate-900 font-semibold block mb-1">qGroundControl</strong>
+                  ><a
+                    href="https://github.com/mavlink/qgroundcontrol/releases"
+                    target="_blank"
+                    class="text-slate-900 font-semibold block mb-1 hover:text-blue-500 transition underline"
+                    >qGroundControl</a
+                  >
                   Perangkat lunak untuk visualisasi dan analisis file flight plan.</span
                 >
               </li>
               <li class="flex items-start bg-slate-50 p-4 rounded-lg border border-slate-100">
                 <span class="text-blue-500 mr-3 mt-1 text-lg">●</span>
                 <span
-                  ><strong class="text-slate-900 font-semibold block mb-1">mavlogdump.py</strong>
+                  ><a
+                    href="https://github.com/ArduPilot/pymavlink"
+                    target="_blank"
+                    class="text-slate-900 font-semibold block mb-1 hover:text-blue-500 transition underline"
+                    >mavlogdump.py</a
+                  >
                   Skrip Python yang digunakan untuk mengekstrak, membaca, dan menyaring packet dari
                   log penerbangan.</span
                 >
@@ -661,9 +678,7 @@
       });
 
       // Semua section/task yang di-observe
-      const sections = document.querySelectorAll(
-        "section[id], div[id^='task-']"
-      );
+      const sections = document.querySelectorAll("section[id], div[id^='task-']");
 
       let activeId = null;
 
@@ -702,7 +717,7 @@
         {
           rootMargin: "-10% 0px -70% 0px", // trigger saat elemen masuk ~top 30% viewport
           threshold: 0,
-        }
+        },
       );
 
       sections.forEach(section => observer.observe(section));

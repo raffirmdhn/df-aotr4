@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Analisis: Advent of The Relics 4 - A Drone in the Snow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+      .sidebar-link:hover {
+        background-color: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+      }
+      .sidebar-link.active {
+        background-color: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+        font-weight: 600;
+      }
+      /* Layout utama bergeser saat sidebar muncul di layar besar */
+      @media (min-width: 1280px) {
+        .main-container {
+          margin-left: 18rem;
+          max-width: calc(100% - 18rem);
+        }
+      }
+      /* Custom scrollbar untuk sidebar agar lebih rapi */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased leading-relaxed">
+    <nav
+      class="hidden xl:block fixed left-0 top-0 h-screen w-72 bg-white border-r border-slate-200 overflow-y-auto p-6 z-40 shadow-sm">
+      <div class="mb-8 border-b pb-4">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">
+          Daftar Isi Laporan
+        </h3>
+      </div>
+      <ul class="space-y-3 text-sm font-medium text-slate-600">
+        <li>
+          <a href="#section-1" class="sidebar-link block p-2.5 rounded-lg transition"
+            >1. Skenario</a
+          >
+        </li>
+        <li>
+          <a href="#section-2" class="sidebar-link block p-2.5 rounded-lg transition"
+            >2. Alat dan Instrumen</a
+          >
+        </li>
+        <li>
+          <a
+            href="#section-3"
+            class="sidebar-link block p-2.5 rounded-lg transition mb-2"
+            >3. Analisis Tasks</a
+          >
+          <ul class="ml-4 space-y-1.5 border-l-2 border-slate-100 pl-4 text-slate-500">
+            <li>
+              <a href="#task-1" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 1: Mission Items</a
+              >
+            </li>
+            <li>
+              <a href="#task-2" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 2: Spline Waypoints</a
+              >
+            </li>
+            <li>
+              <a href="#task-3" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 3: Landmark/Building</a
+              >
+            </li>
+            <li>
+              <a href="#task-4" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 4: Planned Hold/Loiter</a
+              >
+            </li>
+            <li>
+              <a href="#task-5" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 5: Hold Time Duration</a
+              >
+            </li>
+            <li>
+              <a href="#task-6" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 6: Bridge Crossed</a
+              >
+            </li>
+            <li>
+              <a href="#task-7" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 7: Total Flight Time</a
+              >
+            </li>
+            <li>
+              <a href="#task-8" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 8: Crash Timestamp</a
+              >
+            </li>
+            <li>
+              <a href="#task-9" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 9: Crash Coordinates</a
+              >
+            </li>
+            <li>
+              <a href="#task-10" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 10: Ground Impact Speed</a
+              >
+            </li>
+            <li>
+              <a href="#task-11" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 11: Max Altitude</a
+              >
+            </li>
+            <li>
+              <a href="#task-12" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 12: Max Ground Speed</a
+              >
+            </li>
+            <li>
+              <a href="#task-13" class="sidebar-link block p-1.5 rounded transition text-xs"
+                >Task 13: Takeoff Coordinates</a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="main-container p-4 sm:p-10 transition-all duration-300">
+      <main class="bg-white shadow-sm border border-slate-200 rounded-2xl overflow-hidden">
+        <header class="bg-slate-900 text-white p-10 md:p-16 text-center relative overflow-hidden">
+          <div
+            class="absolute top-0 left-0 w-full h-full opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-400 via-slate-900 to-slate-900"></div>
+
+          <div class="relative z-10">
+            <img
+              alt="Cover Image"
+              src="images/image3.jpg"
+              class="cursor-pointer mx-auto rounded-lg shadow-2xl mb-8 w-32 h-auto object-cover bg-slate-800 hover:opacity-90 transition zoomable ring-4 ring-slate-700 hover:ring-blue-500" />
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight tracking-tight">
+              Laporan Analisis:<br /><span class="text-blue-400"
+                >Advent of The Relics 4 - A Drone in the Snow</span
+              >
+            </h1>
+            <div class="mt-8 pt-8 border-t border-slate-700/50 inline-block">
+              <p class="text-lg font-medium">Raffi Ramadhan Tajudin (0110224204)</p>
+              <p class="text-slate-400 mt-2 text-sm uppercase tracking-wider">
+                Program Studi Teknik Informatika
+              </p>
+              <p class="text-slate-400 text-sm">
+                Sekolah Tinggi Teknologi Terpadu Nurul Fikri<br />Depok, 2026
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <div class="p-8 md:p-14 space-y-20">
+          <section id="section-1" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center border-b pb-4">
+              <span
+                class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm"
+                >1</span
+              >
+              Skenario
+            </h2>
+            <div
+              class="space-y-4 text-slate-700 bg-slate-50/50 p-6 rounded-xl border border-slate-100">
+              <p>
+                A recovered disk blew the case open. The files inside weren't theory, they were a
+                checklist. Hours later, an unmarked matte-black drone was found half-buried in snow
+                in Budapest, matching the recovered plans too closely to ignore. The drone is now in
+                your lab and you've been given its mission plan and flight telemetry. Reconstruct
+                the route, pinpoint key behavior, and prove what happened before impact, you're
+                running out of time before the real heist begins.
+              </p>
+              <p class="text-sm italic text-slate-500 border-l-4 border-slate-300 pl-4">
+                The scenario portrayed in this challenge is entirely fictional and created solely
+                for educational and entertainment purposes. Any resemblance to actual persons,
+                living or dead, organizations, or real events is purely coincidental and
+                unintentional. All characters, scenarios, and data presented are products of
+                imagination.
+              </p>
+            </div>
+          </section>
+
+          <section id="section-2" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center border-b pb-4">
+              <span
+                class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm"
+                >2</span
+              >
+              Alat dan Instrumen Analisis
+            </h2>
+            <p class="mb-6 text-slate-700">
+              Proses identifikasi log dan telemetri ini dilakukan menggunakan beberapa alat dan
+              berkas laboratorium berikut:
+            </p>
+            <ul class="space-y-4 mb-10 ml-2">
+              <li class="flex items-start bg-slate-50 p-4 rounded-lg border border-slate-100">
+                <span class="text-blue-500 mr-3 mt-1 text-lg">●</span>
+                <span
+                  ><strong class="text-slate-900 font-semibold block mb-1">qGroundControl</strong>
+                  Perangkat lunak untuk visualisasi dan analisis file flight plan.</span
+                >
+              </li>
+              <li class="flex items-start bg-slate-50 p-4 rounded-lg border border-slate-100">
+                <span class="text-blue-500 mr-3 mt-1 text-lg">●</span>
+                <span
+                  ><strong class="text-slate-900 font-semibold block mb-1">mavlogdump.py</strong>
+                  Skrip Python yang digunakan untuk mengekstrak, membaca, dan menyaring packet dari
+                  log penerbangan.</span
+                >
+              </li>
+              <li class="flex items-start bg-slate-50 p-4 rounded-lg border border-slate-100">
+                <span class="text-blue-500 mr-3 mt-1 text-lg">●</span>
+                <span
+                  ><strong class="text-slate-900 font-semibold block mb-1"
+                    >AOTR_Winter_Blackout.plan</strong
+                  >
+                  Berkas perencanaan misi yang berisi konfigurasi drone, rute waypoint, serta urutan
+                  perintah (command) yang dieksekusi selama penerbangan.</span
+                >
+              </li>
+              <li class="flex items-start bg-slate-50 p-4 rounded-lg border border-slate-100">
+                <span class="text-blue-500 mr-3 mt-1 text-lg">●</span>
+                <span
+                  ><strong class="text-slate-900 font-semibold block mb-1">log.bin</strong> Berkas
+                  log biner yang mencatat peristiwa aktual, peringatan, dan perubahan parameter yang
+                  terjadi selama drone mengudara.</span
+                >
+              </li>
+            </ul>
+            <div class="grid md:grid-cols-2 gap-6">
+              <img
+                src="images/image8.png"
+                alt="Instrumen 1"
+                class="cursor-pointer zoomable rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all w-full object-cover" />
+              <img
+                src="images/image13.png"
+                alt="Instrumen 2"
+                class="cursor-pointer zoomable rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all w-full object-cover bg-slate-900" />
+            </div>
+          </section>
+
+          <section id="section-3" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold text-slate-900 mb-8 flex items-center border-b pb-4">
+              <span
+                class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm"
+                >3</span
+              >
+              Analisis dan Hasil Pengerjaan (Tasks)
+            </h2>
+
+            <div class="space-y-10">
+              <div
+                id="task-1"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 1: How many total mission items are defined in the flight plan, including
+                  Home, Takeoff, and Land commands?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 49
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Untuk mengetahui total
+                  keseluruhan item misi, inspeksi dilakukan dengan memuat berkas
+                  AOTR_Winter_Blackout.plan ke dalam software qGroundControl. Dari antarmuka
+                  program, kita dapat langsung mengidentifikasi jumlah instruksi penerbangan yang
+                  telah diprogramkan ke dalam drone.
+                </p>
+                <img
+                  src="images/image9.png"
+                  alt="Task 1 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition" />
+              </div>
+
+              <div
+                id="task-2"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 2: How many spline waypoints are in the mission?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 46
+                  </span>
+                </div>
+                <p class="text-slate-700 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Masih menggunakan
+                  qGroundControl, analisis dilanjutkan dengan meninjau rincian tipe dari
+                  masing-masing perintah pada daftar misi. Tujuannya adalah untuk menghitung berapa
+                  banyak titik referensi yang diklasifikasikan spesifik sebagai spline waypoint.
+                </p>
+              </div>
+
+              <div
+                id="task-3"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 3: Which landmark/building does the drone fly around during the planned
+                  route?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: Citadella
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Berdasarkan pemetaan waypoint
+                  pada antarmuka peta visual, terlihat adanya pola melingkar pada rute penerbangan.
+                  Dengan melakukan validasi silang pada peta geografis kota Budapest, dapat
+                  diidentifikasi bahwa drone tersebut direncanakan untuk bermanuver mengelilingi
+                  sebuah bangunan bersejarah.
+                </p>
+                <img
+                  src="images/image11.png"
+                  alt="Task 3 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition" />
+              </div>
+
+              <div
+                id="task-4"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 4: At which mission item did the drone have a planned hold/loiter?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 18
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Pemeriksaan manual dilakukan
+                  terhadap urutan perintah misi untuk mencari instruksi hold atau loiter (penundaan
+                  waktu penerbangan). Instruksi ini ditemukan pada salah satu item di daftar misi.
+                </p>
+                <img
+                  src="images/image12.png"
+                  alt="Task 4 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition" />
+              </div>
+
+              <div
+                id="task-5"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 5: How long was the planned hold time at that mission item (seconds)?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 30
+                  </span>
+                </div>
+                <p class="text-slate-700 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Melalui inspeksi parameter
+                  pada item misi loiter yang ditemukan pada Task 4, kita dapat mengidentifikasi
+                  variabel durasi waktu (dalam satuan detik) yang diprogramkan agar drone
+                  mempertahankan posisinya.
+                </p>
+              </div>
+
+              <div
+                id="task-6"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 6: Which bridge is the drone planned to pass by while crossing the Danube in
+                  order to reach the other part of the city? (English name)
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: Elisabeth Bridge
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Dari visualisasi rute
+                  perpindahan drone untuk melintasi sungai Danube, jalur penerbangan terlihat
+                  melintas tepat di dekat atau di atas salah satu jembatan utama di kota tersebut.
+                  Nama jembatan ini dapat diidentifikasi melalui label lokasi pada peta.
+                </p>
+                <img
+                  src="images/image10.png"
+                  alt="Task 6 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition" />
+              </div>
+
+              <div
+                id="task-7"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 7: What is the total flight time from takeoff to crash?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 00:10:38.919
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Analisis beralih ke berkas
+                  rekaman kejadian faktual (log.bin) menggunakan skrip mavlogdump.py. Untuk
+                  menghitung total durasi penerbangan, kita memfilter tipe output pesan (MSG) untuk
+                  mendapatkan metrik TimeUS pada saat takeoff dimulai dan membandingkannya dengan
+                  timestamp ketika drone mencatatkan benturan dengan tanah (crash). Selisih dari
+                  kedua variabel waktu (dalam skala mikrodetik) ini kemudian dikalkulasikan ke dalam
+                  format jam, menit, dan detik.
+                </p>
+
+                <div
+                  class="bg-slate-900 text-blue-400 font-mono text-sm p-5 rounded-xl mb-6 overflow-x-auto shadow-inner border border-slate-800">
+                  <code
+                    >start time: 48893768<br />hit time: 687813098<br /><br /><span
+                      class="text-slate-400"
+                      ># Calculation</span
+                    ><br /><span class="text-emerald-400">flight time</span> = (hit time - start
+                    time) / 1000000</code
+                  >
+                </div>
+                <img
+                  src="images/image7.png"
+                  alt="Task 7 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 md:w-3/4 mx-auto hover:opacity-90 transition" />
+              </div>
+
+              <div
+                id="task-8"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 8: What is the exact log timestamp of the crash event (TimeUS)?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 687813098
+                  </span>
+                </div>
+                <p class="text-slate-700 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Berdasarkan data output yang
+                  telah diekstraksi pada perhitungan sebelumnya, nilai timestamp definitif dari
+                  insiden crash dapat langsung diambil dari baris pesan sistem yang melaporkan
+                  kondisi "SIM Hit ground".
+                </p>
+              </div>
+
+              <div
+                id="task-9"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 9: What are the coordinates where the drone crashed (lat, lon)?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 47.4903055, 19.0460476
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Pelacakan titik jatuh
+                  dilakukan dengan mencari koordinat GPS terakhir yang direkam persis sebelum atau
+                  bertepatan dengan timestamp crash yang ditemukan pada Task 8. Perintah penyaringan
+                  string (grep) digunakan pada terminal untuk memisahkan variabel Latitude (Lat) dan
+                  Longitude (Lng) dari baris-baris data GPS yang tidak relevan.
+                </p>
+                <img
+                  src="images/image2.png"
+                  alt="Task 9 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition bg-slate-900" />
+              </div>
+
+              <div
+                id="task-10"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 10: What was the ground impact speed reported at the moment of crash (m/s)?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 12.93254
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Variabel kecepatan benturan
+                  saat terjadi crash dilaporkan secara eksplisit bersamaan dengan pesan log
+                  pendaratan keras (insiden hit ground). Kita hanya perlu mengekstrak angka
+                  kecepatan tersebut beserta satuannya.
+                </p>
+                <img
+                  src="images/image4.png"
+                  alt="Task 10 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition bg-slate-900" />
+              </div>
+
+              <div
+                id="task-11"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 11: What was the maximum GPS altitude reached during the flight (meters)?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 377.07
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Ketinggian maksimum
+                  penerbangan didapatkan dengan memfilter berkas log khusus untuk tipe data GPS.
+                  Memanfaatkan command-line tools (cut, sort, dan tail), data parameter
+                  elevasi/ketinggian (Alt) dapat diurutkan secara sekuensial sehingga nilai
+                  tertinggi yang tercatat selama berjalannya misi dapat ditemukan.
+                </p>
+                <img
+                  src="images/image5.png"
+                  alt="Task 11 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition bg-slate-900" />
+              </div>
+
+              <div
+                id="task-12"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 12: What was the fastest GPS ground speed recorded (m/s)?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 10.24
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Serupa dengan proses pada
+                  identifikasi elevasi, tipe data GPS kembali diekstrak. Kali ini, fokus analisis
+                  berada pada parameter kecepatan perpindahan (Spd). Data kemudian diurutkan secara
+                  numerik untuk mencari nilai percepatan ground speed paling tinggi yang sempat
+                  dicapai oleh drone.
+                </p>
+                <img
+                  src="images/image6.png"
+                  alt="Task 12 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition bg-slate-900" />
+              </div>
+
+              <div
+                id="task-13"
+                class="scroll-mt-24 task-card bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 leading-snug">
+                  Task 13: What are the coordinates where the drone took off from (lat, lon), and
+                  therefore a good location for the police raid to catch the gang member?
+                </h3>
+                <div class="mb-5">
+                  <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Answer: 47.4819399, 19.0191600
+                  </span>
+                </div>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                  <strong class="text-slate-900">Penjelasan:</strong> Untuk merekomendasikan lokasi
+                  penindakan, koordinat lepas landas (takeoff) perlu dicari. Ini dilakukan dengan
+                  memanipulasi output data log GPS menggunakan program ekspresi reguler (sed) untuk
+                  mengekstrak titik koordinat (Latitude dan Longitude) di urutan paling awal ketika
+                  drone mulai mendapatkan lock posisi dan terhubung ke satelit. Titik mula inilah
+                  yang merupakan representasi lokasi fisik keberadaan operator.
+                </p>
+                <img
+                  src="images/image1.png"
+                  alt="Task 13 Image"
+                  class="cursor-pointer zoomable rounded-lg border border-slate-200 w-full hover:opacity-90 transition bg-slate-900" />
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="mt-8 text-center text-slate-400 text-sm pb-8">
+        <p>&copy; 2026 Raffi Ramadhan Tajudin. Crafted with Tailwind CSS.</p>
+      </footer>
+    </div>
+
+    <div
+      id="imageModal"
+      class="fixed inset-0 z-50 hidden flex flex-col items-center justify-center bg-slate-900/95 backdrop-blur-sm p-4 md:p-10 transition-opacity duration-300">
+      <button
+        id="closeModal"
+        class="absolute top-4 right-4 md:top-8 md:right-8 text-slate-400 hover:text-white text-4xl w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-all focus:outline-none">
+        &times;
+      </button>
+      <img
+        id="modalImg"
+        src=""
+        class="max-h-[85vh] max-w-full rounded-xl shadow-2xl object-contain border border-slate-700" />
+      <p class="text-slate-400 mt-4 text-sm tracking-wide">
+        Tekan 'ESC' atau klik di luar gambar untuk menutup
+      </p>
+    </div>
+
+    <script>
+      // ─── Image Modal ───────────────────────────────────────────────
+      const modal = document.getElementById("imageModal");
+      const modalImg = document.getElementById("modalImg");
+      const zoomables = document.querySelectorAll(".zoomable");
+      const closeBtn = document.getElementById("closeModal");
+
+      zoomables.forEach(img => {
+        img.addEventListener("click", () => {
+          modal.classList.remove("hidden");
+          modal.style.opacity = "0";
+          setTimeout(() => (modal.style.opacity = "1"), 10);
+          modalImg.src = img.src;
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      const hideModal = () => {
+        modal.style.opacity = "0";
+        setTimeout(() => {
+          modal.classList.add("hidden");
+          document.body.style.overflow = "";
+        }, 300);
+      };
+
+      closeBtn.addEventListener("click", hideModal);
+      modal.addEventListener("click", e => {
+        if (e.target === modal) hideModal();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) hideModal();
+      });
+
+      // ─── Sidebar Active State (IntersectionObserver) ───────────────
+      const sidebarLinks = document.querySelectorAll(".sidebar-link");
+
+      // Map dari hash ke link element
+      const linkMap = {};
+      sidebarLinks.forEach(link => {
+        const hash = link.getAttribute("href");
+        if (hash) linkMap[hash] = link;
+      });
+
+      // Semua section/task yang di-observe
+      const sections = document.querySelectorAll(
+        "section[id], div[id^='task-']"
+      );
+
+      let activeId = null;
+
+      const setActive = id => {
+        if (activeId === id) return;
+        activeId = id;
+
+        // Reset semua
+        sidebarLinks.forEach(link => link.classList.remove("active"));
+
+        const hash = "#" + id;
+        if (linkMap[hash]) {
+          linkMap[hash].classList.add("active");
+        }
+
+        // Kalau task aktif, section-3 juga ikut di-highlight
+        const taskIds = Array.from(sections)
+          .map(s => s.id)
+          .filter(sid => sid.startsWith("task-"));
+        if (taskIds.includes(id) && linkMap["#section-3"]) {
+          linkMap["#section-3"].classList.add("active");
+        }
+      };
+
+      const observer = new IntersectionObserver(
+        entries => {
+          // Cari entry yang paling atas di viewport dan sedang visible
+          const visible = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+          if (visible.length > 0) {
+            setActive(visible[0].target.id);
+          }
+        },
+        {
+          rootMargin: "-10% 0px -70% 0px", // trigger saat elemen masuk ~top 30% viewport
+          threshold: 0,
+        }
+      );
+
+      sections.forEach(section => observer.observe(section));
+    </script>
+  </body>
+</html>
